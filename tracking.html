@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+    <title>تتبع الطلب | Othman Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        .track-page {
+            padding: 80px 0;
+            min-height: 70vh;
+        }
+
+        .track-title {
+            text-align: center;
+            font-size: 36px;
+            color: #2c1810;
+            margin-bottom: 10px;
+        }
+
+        .track-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .track-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0ebe3;
+            text-align: center;
+        }
+
+        .track-status {
+            font-size: 22px;
+            font-weight: bold;
+            color: #c0a86a;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f6f2;
+            border-radius: 12px;
+            transition: all 0.5s ease;
+        }
+
+        .track-status .icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .track-time {
+            font-size: 18px;
+            color: #555;
+            margin: 15px 0;
+        }
+
+        .track-time strong {
+            color: #2c1810;
+            font-size: 24px;
+        }
+
+        .countdown {
+            font-size: 20px;
+            color: #ff6b00;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            background: #fff7f1;
+            border-radius: 10px;
+        }
+
+        .countdown i {
+            margin-left: 8px;
+        }
+
+        /* ===== رسائل الحب للعملاء ===== */
+        .love-message {
+            background: linear-gradient(135deg, #fff5f0, #fff0e6);
+            border: 2px solid #ff6b00;
+            border-radius: 15px;
+            padding: 18px 20px;
+            margin: 15px 0;
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c1810;
+            transition: all 0.8s ease;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-message::before {
+            content: '❤️';
+            font-size: 28px;
+            animation: heartBeat 1.5s infinite;
+        }
+
+        .love-message .message-text {
+            flex: 1;
+        }
+
+        .love-message .message-timer {
+            font-size: 13px;
+            color: #888;
+            font-weight: normal;
+            position: absolute;
+            bottom: 8px;
+            left: 15px;
+        }
+
+        @keyframes heartBeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== شريط التقدم ===== */
+        .track-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+            padding: 0 10px;
+        }
+
+        .track-steps::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            right: 10%;
+            left: 10%;
+            height: 6px;
+            background: #e0d8cc;
+            z-index: 0;
+            border-radius: 10px;
+        }
+
+        .track-steps .progress-fill {
+            position: absolute;
+            top: 25px;
+            right: 10%;
+            height: 6px;
+            background: #4CAF50;
+            z-index: 1;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .step .circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #e0d8cc;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.8s ease;
+            border: 3px solid transparent;
+        }
+
+        .step.active .circle {
+            background: #c0a86a;
+            border-color: #c0a86a;
+            box-shadow: 0 0 0 6px rgba(192, 168, 106, 0.25);
+            animation: pulse 1.5s infinite;
+        }
+
+        .step.done .circle {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .step .label {
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+        }
+
+        .step .time-label {
+            font-size: 11px;
+            color: #aaa;
+            text-align: center;
+            margin-top: 2px;
+        }
+
+        .step.active .label {
+            color: #c0a86a;
+            font-weight: bold;
+        }
+
+        .step.done .label {
+            color: #4CAF50;
+        }
+
+        .step.done .time-label {
+            color: #4CAF50;
+        }
+
+        /* ===== خريطة ===== */
+        .map-container {
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            background: #e8e4de;
+            min-height: 250px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            display: block;
+        }
+
+        .map-overlay {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-align: right;
+            font-size: 14px;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .map-overlay .driver-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .map-overlay .driver-status .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+            animation: dotPulse 1.5s infinite;
+        }
+
+        @keyframes dotPulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .map-overlay .driver-status .moving {
+            background: #ff6b00;
+        }
+
+        .map-overlay .open-map-btn {
+            background: #ff6b00;
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .map-overlay .open-map-btn:hover {
+            background: #d95400;
+            transform: translateY(-2px);
+        }
+
+        .track-btn {
+            display: inline-block;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 35px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .track-btn:hover {
+            background: #1da851;
+            transform: translateY(-2px);
+        }
+
+        .track-btn i {
+            margin-left: 10px;
+        }
+
+        .auto-update {
+            margin-top: 15px;
+            color: #888;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .track-title {
+                font-size: 28px;
+            }
+            .track-card {
+                padding: 20px;
+                margin: 0 15px;
+            }
+            .track-status {
+                font-size: 18px;
+            }
+            .love-message {
+                font-size: 17px;
+                padding: 15px;
+                min-height: 70px;
+            }
+            .love-message::before {
+                font-size: 22px;
+            }
+            .track-steps {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            .track-steps::before {
+                display: none;
+            }
+            .track-steps .progress-fill {
+                display: none;
+            }
+            .step {
+                flex-direction: row;
+                width: 100%;
+                justify-content: flex-start;
+                gap: 12px;
+            }
+            .step .circle {
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+                flex-shrink: 0;
+            }
+            .step .label {
+                font-size: 14px;
+            }
+            .step .time-label {
+                font-size: 10px;
+            }
+            .track-time strong {
+                font-size: 20px;
+            }
+            .map-container iframe {
+                height: 200px;
+            }
+            .map-overlay {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 10px 14px;
+                font-size: 13px;
+                bottom: 10px;
+                left: 10px;
+                right: 10px;
+            }
+            .map-overlay .open-map-btn {
+                font-size: 12px;
+                padding: 4px 12px;
+                align-self: flex-start;
+            }
+            .countdown {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .track-title {
+                font-size: 24px;
+            }
+            .track-status {
+                font-size: 16px;
+                padding: 12px;
+            }
+            .track-status .icon {
+                font-size: 32px;
+            }
+            .love-message {
+                font-size: 15px;
+                padding: 12px;
+                min-height: 60px;
+            }
+            .love-message::before {
+                font-size: 18px;
+            }
+            .step .circle {
+                width: 34px;
+                height: 34px;
+                font-size: 14px;
+            }
+            .step .label {
+                font-size: 12px;
+            }
+            .track-btn {
+                font-size: 15px;
+                padding: 12px 25px;
+            }
+            .map-container iframe {
+                height: 160px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <div class="logo">
+                <img src="images/logo.jpeg" alt="شعار مطعم عثمان">
+                <h2>Othman Orders</h2>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="menu.html">المنيو</a></li>
+                    <li><a href="offers.html">العروض</a></li>
+                    <li><a href="cart.html">السلة 🛒</a></li>
+                    <li><a href="tracking.html" class="active">تتبع الطلب</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="window.location.href='cart.html'">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <section class="track-page">
+
+        <div class="container">
+
+            <h1 class="track-title">📍 تتبع طلبك</h1>
+            <p class="track-subtitle">شوف وين وصل طلبك بالضبط</p>
+
+            <div class="track-card">
+
+                <div class="track-status" id="statusDisplay">
+                    <span class="icon">📋</span>
+                    تم استلام طلبك ✅
+                </div>
+
+                <!-- ===== رسائل الحب للعملاء (تتغير كل دقيقة) ===== -->
+                <div class="love-message" id="loveMessage">
+                    <span class="message-text" id="messageText">نحبك ونقدرك ❤️ شكراً لثقتك بنا</span>
+                   
+                </div>
+
+                <div class="countdown" id="countdownDisplay">
+                    <i class="fa-regular fa-clock"></i>
+                    الوقت المتبقي: <span id="countdownTime">1</span> دقيقة
+                </div>
+
+                <div class="track-time">
+                    ⏳ وقت التوصيل المتوقع: <strong id="etaDisplay">25-30 دقيقة</strong>
+                </div>
+
+                <div class="track-steps" id="stepsContainer">
+                    <div class="progress-fill" id="progressFill"></div>
+
+                    <div class="step done" data-step="1">
+                        <div class="circle"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <span class="label">تم الاستلام</span>
+                            <div class="time-label">+1 دقيقة</div>
+                        </div>
+                    </div>
+
+                    <div class="step" data-step="2">
+                        <div class="circle"><i class="fa-regular fa-circle"></i></div>
+                        <div>
+                            <span class="label">قيد التحضير</span>
+                            <div class="time-label">+10 دقائق</div>
+                        </div>
+                    </div>
+
+                    <div class="step" data-step="3">
+                        <div class="circle"><i class="fa-regular fa-circle"></i></div>
+                        <div>
+                            <span class="label">خرج للتوصيل</span>
+                            <div class="time-label">+15 دقيقة</div>
+                        </div>
+                    </div>
+
+                    <div class="step" data-step="4">
+                        <div class="circle"><i class="fa-regular fa-circle"></i></div>
+                        <div>
+                            <span class="label">تم التوصيل</span>
+                            <div class="time-label">+25 دقيقة</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="map-container" id="mapContainer">
+                    <iframe id="mapIframe"
+                    src="https://www.google.com/maps?q=%D8%A7%D9%84%D8%B6%D9%84%D9%8A%D9%84+%D9%85%D8%AB%D9%84%D8%AB+%D8%A7%D9%84%D8%A5%D8%B3%D9%85%D9%86%D8%AA&output=embed"
+                    allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade" title="موقع مطعم عثمان">
+                </iframe>
+                <div class="map-overlay">
+                    <div class="driver-status">
+                        <span class="dot" id="driverDot"></span>
+                        <span id="driverStatusText">السائق في المطعم 🏠</span>
+                    </div>
+                    <span id="locationText">📍 مطعم عثمان - الضليل</span>
+                    <a href="https://maps.app.goo.gl/gyE8FZMJtb26zx3T6" target="_blank" class="open-map-btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح الخريطة
+                    </a>
+                </div>
+            </div>
+
+            <a href="https://wa.me/962782176452" target="_blank" class="track-btn">
+                <i class="fa-brands fa-whatsapp"></i> تواصل مع السائق
+            </a>
+
+            <p class="auto-update">
+                🔄 يتم تحديث الحالة تلقائياً بدقائق حقيقية
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+    // =============================================
+    // رسائل الحب للعملاء (تتغير كل 1 دقيقة)
+    // =============================================
+
+    const loveMessages = [
+        { text: 'نحبك ونقدرك ❤️ شكراً لثقتك بنا', icon: '❤️' },
+        { text: 'أنت عميل غالي علينا 🤍 طلبك قيد التجهيز', icon: '🤍' },
+        { text: 'شكراً لاختيارك مطعم عثمان 🌹 نعدك بأفضل خدمة', icon: '🌹' },
+        { text: 'نعمل من أجلك 🍽️ طلبك سيصلك بأسرع وقت', icon: '🍽️' },
+        { text: 'فرحتنا بخدمتك ❤️ نتمنى لك وجبة شهية', icon: '😊' },
+        { text: 'أنت سبب نجاحنا 🙏 شكراً من القلب', icon: '🙏' },
+        { text: 'نهتم بك وبكل تفاصيل طلبك 💫 ثقتك تهمنا', icon: '💫' },
+        { text: 'نحب أن نسمع رأيك بعد وصول الطلب 📝 تواصل معنا', icon: '📝' },
+        { text: 'كلنا شوق لخدمتك 🥰 شكراً لانتظارك', icon: '🥰' },
+        { text: 'أنت العميل المميز 🌟 نفتخر بخدمتك', icon: '🌟' }
+    ];
+
+    let messageIndex = 0;
+    let messageInterval;
+
+    function showLoveMessage() {
+        const message = loveMessages[messageIndex];
+        const messageText = document.getElementById('messageText');
+        if (messageText) {
+            const container = document.querySelector('.love-message');
+            container.style.opacity = '0.5';
+            container.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                messageText.textContent = message.text;
+                container.style.opacity = '1';
+                container.style.transform = 'scale(1)';
+            }, 400);
+        }
+        messageIndex = (messageIndex + 1) % loveMessages.length;
+    }
+
+    // بدء تغيير الرسائل كل 1 دقيقة (60000 ملي ثانية)
+    function startLoveMessages() {
+        showLoveMessage();
+        messageInterval = setInterval(showLoveMessage, 60000); // 1 دقيقة
+    }
+
+    // =============================================
+    // الحالات مع الأوقات (1, 10, 15, 25)
+    // =============================================
+
+    const statuses = [
+        { step: 1, status: '📋 تم استلام طلبك بنجاح ✅', icon: '📋', eta: '25-30 دقيقة',
+            location: 'مطعم عثمان - الضليل', driverText: 'السائق في المطعم 🏠', dotClass: '',
+            delayMinutes: 0, timeLabel: '+1 دقيقة', progress: 0 },
+        { step: 2, status: '🍳 جاري تحضير طلبك', icon: '🍳', eta: '20-25 دقيقة',
+            location: 'مطعم عثمان - المطبخ', driverText: 'السائق ينتظر الطلب ⏳', dotClass: '',
+            delayMinutes: 1, timeLabel: '+1 دقيقة', progress: 10 },
+        { step: 3, status: '🚗 طلبك خرج للتوصيل', icon: '🚗', eta: '15-20 دقيقة',
+            location: 'في الطريق إليك', driverText: 'السائق في الطريق 🚗', dotClass: 'moving',
+            delayMinutes: 10, timeLabel: '+10 دقائق', progress: 40 },
+        { step: 4, status: '✅ تم توصيل طلبك!', icon: '✅', eta: 'تم التوصيل',
+            location: 'تم التوصيل 🏠', driverText: 'تم التوصيل ✅', dotClass: '',
+            delayMinutes: 15, timeLabel: '+15 دقيقة', progress: 60 }
+    ];
+
+    let countdownInterval = null;
+
+    function updateProgress(percent) {
+        const progressFill = document.getElementById('progressFill');
+        if (progressFill) {
+            progressFill.style.width = percent + '%';
+        }
+    }
+
+    function updateTracking(stepIndex) {
+        const data = statuses[stepIndex];
+        if (!data) return;
+
+        const statusDisplay = document.querySelector('.track-status');
+        statusDisplay.style.opacity = '0.3';
+        statusDisplay.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            statusDisplay.innerHTML = `
+                    <span class="icon">${data.icon}</span>
+                    ${data.status}
+                `;
+            statusDisplay.style.opacity = '1';
+            statusDisplay.style.transform = 'scale(1)';
+        }, 400);
+
+        document.getElementById('etaDisplay').textContent = data.eta;
+
+        document.getElementById('locationText').textContent = `📍 ${data.location}`;
+        document.getElementById('driverStatusText').textContent = data.driverText;
+
+        const dot = document.getElementById('driverDot');
+        dot.className = 'dot';
+        if (data.dotClass) {
+            dot.classList.add(data.dotClass);
+        }
+
+        const steps = document.querySelectorAll('.step');
+        steps.forEach((step, index) => {
+            const stepNum = index + 1;
+            step.classList.remove('done', 'active');
+            const circle = step.querySelector('.circle');
+
+            if (stepNum < data.step) {
+                step.classList.add('done');
+                circle.innerHTML = '<i class="fa-solid fa-check"></i>';
+            } else if (stepNum === data.step) {
+                step.classList.add('active');
+                const icons = ['fa-regular fa-circle-check', 'fa-solid fa-utensils', 'fa-solid fa-truck',
+                    'fa-solid fa-flag-checkered'
+                ];
+                circle.innerHTML = `<i class="${icons[index]}"></i>`;
+            } else {
+                const icons = ['fa-regular fa-circle', 'fa-regular fa-circle', 'fa-regular fa-circle',
+                    'fa-regular fa-circle'
+                ];
+                circle.innerHTML = `<i class="${icons[index]}"></i>`;
+            }
+        });
+
+        updateProgress(data.progress);
+
+        if (stepIndex < statuses.length - 1) {
+            const nextData = statuses[stepIndex + 1];
+            const delayMinutes = nextData.delayMinutes - data.delayMinutes;
+            const totalSeconds = Math.max(delayMinutes * 60, 60);
+            startCountdown(totalSeconds);
+        } else {
+            document.getElementById('countdownDisplay').innerHTML = `
+                    <i class="fa-regular fa-check-circle" style="color:#4CAF50;"></i>
+                    ✅ تم إتمام الطلب بنجاح
+                `;
+            if (countdownInterval) {
+                clearInterval(countdownInterval);
+            }
+        }
+    }
+
+    function startCountdown(totalSeconds) {
+        if (countdownInterval) {
+            clearInterval(countdownInterval);
+        }
+
+        let seconds = totalSeconds;
+        updateCountdownDisplay(seconds);
+
+        countdownInterval = setInterval(() => {
+            seconds--;
+            if (seconds <= 0) {
+                clearInterval(countdownInterval);
+                document.getElementById('countdownDisplay').innerHTML = `
+                        <i class="fa-regular fa-clock"></i>
+                        جاري التحديث...
+                    `;
+            } else {
+                updateCountdownDisplay(seconds);
+            }
+        }, 1000);
+    }
+
+    function updateCountdownDisplay(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        let timeStr = '';
+        if (minutes > 0) {
+            timeStr = `${minutes} دقيقة`;
+            if (remainingSeconds > 0) {
+                timeStr += ` و ${remainingSeconds} ثانية`;
+            }
+        } else {
+            timeStr = `${remainingSeconds} ثانية`;
+        }
+
+        document.getElementById('countdownDisplay').innerHTML = `
+                <i class="fa-regular fa-clock"></i>
+                الوقت المتبقي: <span id="countdownTime">${timeStr}</span>
+            `;
+    }
+
+    function startRealisticTracking() {
+        let stepIndex = 0;
+        updateTracking(stepIndex);
+
+        function scheduleNext(index) {
+            if (index >= statuses.length) return;
+
+            const data = statuses[index];
+            const delayMs = data.delayMinutes * 60 * 1000;
+
+            setTimeout(() => {
+                if (index < statuses.length) {
+                    updateTracking(index);
+                    if (index + 1 < statuses.length) {
+                        scheduleNext(index + 1);
+                    }
+                }
+            }, delayMs);
+        }
+
+        setTimeout(() => {
+            scheduleNext(1);
+        }, 1000);
+    }
+
+    function updateCartCount() {
+        const cartCountSpan = document.getElementById('cartCount');
+        if (!cartCountSpan) return;
+
+        if (typeof cart !== 'undefined' && cart.length > 0) {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountSpan.textContent = totalItems;
+        } else {
+            cartCountSpan.textContent = '0';
+        }
+    }
+
+    // =============================================
+    // تشغيل كل شي عند تحميل الصفحة
+    // =============================================
+
+    document.addEventListener('DOMContentLoaded', function() {
+        startLoveMessages();
+        startRealisticTracking();
+        setTimeout(updateCartCount, 500);
+    });
+
+    setInterval(updateCartCount, 10000);
+</script>
+
+<script src="js/meals.js"></script>
+<script src="js/cart.js"></script>
+
+</body>
+
+</html>

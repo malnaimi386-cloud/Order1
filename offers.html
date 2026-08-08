@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>العروض | Othman Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/offers.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        /* =========================
+           صفحة العروض - تصميم عصري وجذاب
+        ========================= */
+
+        .offers-page {
+            padding: 80px 0 60px;
+            background: linear-gradient(135deg, #f8f4eb 0%, #fff 100%);
+            min-height: 80vh;
+        }
+
+        .offers-page .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* عنوان الصفحة */
+        .offers-page h1 {
+            text-align: center;
+            font-size: 48px;
+            font-weight: 900;
+            color: #2c1810;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .offers-page h1::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #c0a86a, #e8d5a3);
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+
+        .offers-subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 18px;
+            margin-bottom: 50px;
+        }
+
+        /* شبكة العروض */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        /* بطاقة العرض */
+        .offer-card {
+            background: #fff;
+            border-radius: 25px;
+            padding: 35px 30px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(192, 168, 106, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(192, 168, 106, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+            transition: all 0.6s ease;
+        }
+
+        .offer-card:hover::before {
+            top: -30%;
+            right: -30%;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 60px rgba(192, 168, 106, 0.15);
+            border-color: #c0a86a;
+        }
+
+        /* شارة العرض */
+        .offer-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b00, #ff8c38);
+            color: #fff;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        /* أيقونة العرض */
+        .offer-icon {
+            font-size: 55px;
+            color: #c0a86a;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .offer-card h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #2c1810;
+            margin-bottom: 12px;
+        }
+
+        .offer-card .description {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        .offer-card .description i {
+            color: #c0a86a;
+            margin-left: 5px;
+        }
+
+        /* السعر */
+        .offer-price {
+            font-size: 36px;
+            font-weight: 900;
+            color: #c0a86a;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .offer-price .currency {
+            font-size: 20px;
+            font-weight: 600;
+            color: #888;
+        }
+
+        /* قائمة المميزات */
+        .offer-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+            text-align: right;
+        }
+
+        .offer-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f0e8;
+            color: #555;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .offer-features li:last-child {
+            border-bottom: none;
+        }
+
+        .offer-features li i {
+            color: #c0a86a;
+            font-size: 16px;
+            width: 25px;
+            text-align: center;
+        }
+
+        /* زر الطلب */
+        .offer-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #c0a86a, #a8894a);
+            color: #fff;
+            border: none;
+            padding: 16px 45px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            width: 100%;
+            box-shadow: 0 8px 25px rgba(192, 168, 106, 0.3);
+        }
+
+        .offer-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(192, 168, 106, 0.4);
+            background: linear-gradient(135deg, #d4b87a, #b8944a);
+        }
+
+        .offer-btn i {
+            margin-left: 10px;
+        }
+
+        /* عرض مميز (وسط) */
+        .offer-card.featured {
+            border: 2px solid #c0a86a;
+            transform: scale(1.02);
+            box-shadow: 0 15px 50px rgba(192, 168, 106, 0.15);
+        }
+
+        .offer-card.featured .offer-badge {
+            background: linear-gradient(135deg, #c0a86a, #a8894a);
+        }
+
+        .offer-card.featured .offer-icon {
+            color: #ff6b00;
+        }
+
+        /* =========================
+           تابلت
+        ========================= */
+        @media (max-width: 992px) {
+            .offers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .offer-card.featured {
+                transform: scale(1);
+            }
+        }
+
+        /* =========================
+           موبايل
+        ========================= */
+        @media (max-width: 600px) {
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+            .offers-page h1 {
+                font-size: 32px;
+            }
+            .offer-card {
+                padding: 25px 20px;
+            }
+            .offer-card h2 {
+                font-size: 22px;
+            }
+            .offer-price {
+                font-size: 30px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         الهيدر (معدل مع رابط تتبع الطلب)
+    ========================= -->
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <div class="logo">
+                <img src="images/logo.jpeg" alt="شعار مطعم عثمان">
+                <h2>Othman Orders</h2>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="menu.html">المنيو</a></li>
+                    <li><a href="offers.html" class="active">العروض</a></li>
+                    <li><a href="cart.html">السلة 🛒</a></li>
+                    <!-- ✅ رابط جديد لتتبع الطلب -->
+                    <li><a href="tracking.html">تتبع الطلب</a></li>
+                    <li><a href="contact.html">تواصل معنا</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="window.location.href='cart.html'">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         العروض
+    ========================= -->
+
+    <section class="offers-page">
+
+        <div class="container">
+
+            <h1>
+                <i class="fa-solid fa-tags" style="color:#c0a86a;"></i>
+                عروضنا المميزة
+            </h1>
+
+            <p class="offers-subtitle">
+                خصومات حصرية على وجباتنا الشهية – اطلب الآن واستمتع بأفضل الأسعار!
+            </p>
+
+            <div class="offers-grid">
+
+                <!-- عرض 1: وجبة التوفير -->
+                <div class="offer-card">
+
+                    <span class="offer-badge">
+                        <i class="fa-regular fa-star"></i> عرض اليوم
+                    </span>
+
+                    <span class="offer-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </span>
+
+                    <h2>وجبة التوفير</h2>
+
+                    <div class="description">
+                        <i class="fa-solid fa-burger"></i>
+                        4 سوبر شاورما
+                        <i class="fa-solid fa-plus" style="font-size:12px; color:#c0a86a;"></i>
+                        <i class="fa-solid fa-french-fries"></i>
+                        بطاطا
+                        <i class="fa-solid fa-plus" style="font-size:12px; color:#c0a86a;"></i>
+                        <i class="fa-solid fa-bottle-water"></i>
+                        بيبسي 1 لتر
+                    </div>
+
+                    <ul class="offer-features">
+                        <li><i class="fa-regular fa-circle-check"></i> ساندويشات سوبر شاورما</li>
+                        <li><i class="fa-regular fa-circle-check"></i> بطاطا مقلية طازجة</li>
+                        <li><i class="fa-regular fa-circle-check"></i> صوص ومايونيز</li>
+                        <li><i class="fa-regular fa-circle-check"></i> مشروب غازي كبير</li>
+                    </ul>
+
+                    <div class="offer-price">
+                        <span>7.00</span>
+                        <span class="currency">د.أ</span>
+                    </div>
+
+                    <a href="cart.html" class="offer-btn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        اطلب الآن
+                    </a>
+
+                </div>
+
+                <!-- عرض 2: العائلي (مميز) -->
+                <div class="offer-card featured">
+
+                    <span class="offer-badge">
+                        <i class="fa-solid fa-crown"></i> الأكثر طلباً
+                    </span>
+
+                    <span class="offer-icon">
+                        <i class="fa-solid fa-people-group"></i>
+                    </span>
+
+                    <h2>العرض العائلي</h2>
+
+                    <div class="description">
+                        <i class="fa-solid fa-burger"></i>
+                        7 سوبر شاورما
+                        <i class="fa-solid fa-plus" style="font-size:12px; color:#c0a86a;"></i>
+                        <i class="fa-solid fa-french-fries"></i>
+                        بطاطا
+                        <i class="fa-solid fa-plus" style="font-size:12px; color:#c0a86a;"></i>
+                        <i class="fa-solid fa-bottle-water"></i>
+                        2 لتر بيبسي
+                    </div>
+
+                    <ul class="offer-features">
+                        <li><i class="fa-regular fa-circle-check"></i> 7 ساندويشات سوبر شاورما</li>
+                        <li><i class="fa-regular fa-circle-check"></i> بطاطا مقلية كبيرة</li>
+                        <li><i class="fa-regular fa-circle-check"></i> 2 صوص ومايونيز</li>
+                        <li><i class="fa-regular fa-circle-check"></i> 2 لتر مشروب غازي</li>
+                        <li><i class="fa-regular fa-circle-check"></i> مخلل مشكل</li>
+                    </ul>
+
+                    <div class="offer-price">
+                        <span>11.00</span>
+                        <span class="currency">د.أ</span>
+                    </div>
+
+                    <a href="cart.html" class="offer-btn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        اطلب الآن
+                    </a>
+
+                </div>
+
+                <!-- عرض 3: العملاق (أيقونة موحدة مع وجبة التوفير) -->
+                <div class="offer-card">
+
+                    <span class="offer-badge">
+                        <i class="fa-solid fa-fire"></i> عرض خاص
+                    </span>
+
+                    <!-- ✅ نفس أيقونة وجبة التوفير (معلقة وشوكة) -->
+                    <span class="offer-icon">
+                        <i class="fa-solid fa-utensils"></i>
+                    </span>
+
+                    <h2>العرض العملاق</h2>
+
+                    <div class="description">
+                        <i class="fa-solid fa-burger"></i>
+                        10 سوبر شاورما
+                        <i class="fa-solid fa-plus" style="font-size:12px; color:#c0a86a;"></i>
+                        <i class="fa-solid fa-french-fries"></i>
+                        بطاطا
+                        <i class="fa-solid fa-plus" style="font-size:12px; color:#c0a86a;"></i>
+                        <i class="fa-solid fa-bottle-water"></i>
+                        3 لتر مشروبات
+                    </div>
+
+                    <ul class="offer-features">
+                        <li><i class="fa-regular fa-circle-check"></i> 10 ساندويشات سوبر شاورما</li>
+                        <li><i class="fa-regular fa-circle-check"></i> بطاطا مقلية كبيرة</li>
+                        <li><i class="fa-regular fa-circle-check"></i> 3 صوص ومايونيز</li>
+                        <li><i class="fa-regular fa-circle-check"></i> 3 لتر مشروبات غازية</li>
+                        <li><i class="fa-regular fa-circle-check"></i> مخلل مشكل + سلطة</li>
+                        <li><i class="fa-regular fa-circle-check"></i> مناسب لـ 6-8 أشخاص</li>
+                    </ul>
+
+                    <div class="offer-price">
+                        <span>16.00</span>
+                        <span class="currency">د.أ</span>
+                    </div>
+
+                    <a href="cart.html" class="offer-btn">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        اطلب الآن
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         JavaScript لتحديث عدد السلة
+    ========================= -->
+
+    <script>
+        // تحديث عدد السلة في الهيدر
+        function updateCartCount() {
+            const cartCountSpan = document.getElementById('cartCount');
+            if (!cartCountSpan) return;
+
+            if (typeof cart !== 'undefined' && cart.length > 0) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountSpan.textContent = totalItems;
+            } else {
+                cartCountSpan.textContent = '0';
+            }
+        }
+
+        // تحديث عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(updateCartCount, 100);
+        });
+    </script>
+
+    <!-- ربط ملفات الجافا سكريبت الخارجية -->
+    <script src="js/meals.js"></script>
+    <script src="js/cart.js"></script>
+
+</body>
+
+</html>

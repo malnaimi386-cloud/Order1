@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>تواصل معنا | Othman Orders</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/contact.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- أيقونات Font Awesome للماسنجر وغيرها -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+    <header class="header">
+
+        <div class="container navbar">
+
+            <div class="logo">
+                <img src="images/logo.jpeg" alt="شعار مطعم عثمان">
+                <h2>Othman Orders</h2>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="menu.html">المنيو</a></li>
+                    <li><a href="offers.html">العروض</a></li>
+                    <li><a href="cart.html">السلة 🛒</a></li>
+                    <!-- ✅ رابط جديد لتتبع الطلب -->
+                    <li><a href="tracking.html">تتبع الطلب</a></li>
+                    <li><a href="contact.html" class="active">تواصل معنا</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-icons">
+                <button class="cart-btn" onclick="window.location.href='cart.html'">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cartCount">0</span>
+                </button>
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <section class="contact-page">
+
+        <div class="container">
+
+            <h1>تواصل معنا</h1>
+
+            <div class="contact-box">
+
+                <h2>مطعم عثمان</h2>
+
+                <p>
+                    📞 رقم الهاتف: <strong>0785569335</strong>
+                </p>
+
+                <p>
+                    📍 الموقع: الضليل - مثلث الإسمنت
+                </p>
+
+                <p>
+                    🕒 أوقات العمل: <strong>من الساعة 11:00 صباحاً إلى 1:00 ليلاً</strong>
+                </p>
+
+                <br>
+
+                <!-- زر الاتصال -->
+                <a class="call-btn" href="tel:0785569335">
+                    <i class="fa-solid fa-phone"></i> اتصل بنا
+                </a>
+
+                <br><br>
+
+                <!-- زر الخريطة -->
+                <a class="call-btn" href="https://maps.app.goo.gl/gyE8FZMJtb26zx3T6" target="_blank">
+                    <i class="fa-solid fa-location-dot"></i> فتح الموقع على الخريطة
+                </a>
+
+                <br><br>
+
+                <!-- زر الماسنجر (فيسبوك) -->
+                <a class="call-btn" href="https://www.facebook.com/share/19EjFMngvW/" target="_blank" style="background: #1877f2;">
+                    <i class="fa-brands fa-facebook-messenger"></i> تواصل عبر الماسنجر
+                </a>
+
+                <div class="map">
+                    <iframe
+                        src="https://www.google.com/maps?q=https://maps.app.goo.gl/gyE8FZMJtb26zx3T6&output=embed"
+                        width="100%"
+                        height="350"
+                        style="border:0; border-radius:15px; margin-top:30px;"
+                        allowfullscreen=""
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ✅ إضافة JavaScript لتحديث عدد السلة -->
+    <script>
+        function updateCartCount() {
+            const cartCountSpan = document.getElementById('cartCount');
+            if (!cartCountSpan) return;
+
+            if (typeof cart !== 'undefined' && cart.length > 0) {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountSpan.textContent = totalItems;
+            } else {
+                cartCountSpan.textContent = '0';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(updateCartCount, 100);
+        });
+    </script>
+
+    <script src="js/meals.js"></script>
+    <script src="js/cart.js"></script>
+
+</body>
+
+</html>

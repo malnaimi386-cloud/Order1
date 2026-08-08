@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+
+<title>السلة | Othman Orders</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/cart.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+    /* =============================================
+       تحسينات للجوال مع تصغير العناصر
+    ============================================= */
+    * {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-family: 'Cairo', sans-serif;
+        background: #f8f6f2;
+    }
+
+    /* ===== تصغير القائمة المنسدلة ===== */
+    #mealSelect {
+        font-size: 16px !important;
+        padding: 12px 14px !important;
+        width: 100%;
+        border-radius: 10px;
+        border: 2px solid #c0a86a;
+        background-color: #fffdf7;
+        color: #333;
+        font-weight: 600;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c0a86a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+        background-repeat: no-repeat;
+        background-position: left 12px center;
+        background-size: 18px;
+        padding-left: 40px !important;
+    }
+
+    #mealSelect option {
+        font-size: 15px;
+        padding: 8px;
+        background-color: #fffdf7;
+        color: #333;
+    }
+
+    /* ===== تصغير حقل العدد ===== */
+    input[type="number"],
+    input[type="text"],
+    input[type="tel"] {
+        font-size: 16px !important;
+        padding: 12px !important;
+        width: 100% !important;
+        border-radius: 10px;
+        border: 2px solid #ddd;
+        background: #fff;
+        text-align: center;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    /* ===== تصغير الأزرار ===== */
+    .checkout-btn {
+        font-size: 16px !important;
+        padding: 12px 20px !important;
+        border-radius: 10px !important;
+        border: none;
+        background: linear-gradient(135deg, #c0a86a, #a8894a);
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        touch-action: manipulation;
+    }
+
+    .checkout-btn:active {
+        transform: scale(0.97);
+        background: linear-gradient(135deg, #a8894a, #8a6e3a);
+    }
+
+    /* ===== تصغير العنوان ===== */
+    .cart-title {
+        font-size: 26px;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #2c1810;
+    }
+
+    /* ===== تخطيط الصفحة للجوال ===== */
+    .cart-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .cart-items {
+        order: 2;
+        width: 100%;
+    }
+
+    .cart-summary {
+        order: 1;
+        width: 100%;
+        background: #fff;
+        padding: 18px 16px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f0ebe3;
+    }
+
+    .cart-products {
+        background: #fff;
+        padding: 18px 16px;
+        border-radius: 16px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        border: 1px solid #f0ebe3;
+        margin-bottom: 18px;
+    }
+
+    .cart-products h2 {
+        font-size: 15px;
+        color: #555;
+        margin-bottom: 8px;
+    }
+
+    .cart-products h2:not(:first-child) {
+        margin-top: 15px;
+    }
+
+    /* ===== تصغير عناصر السلة ===== */
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #f0ebe3;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .cart-item .item-info {
+        flex: 1;
+        min-width: 100px;
+    }
+
+    .cart-item .item-info strong {
+        font-size: 14px;
+        display: block;
+    }
+
+    .cart-item .item-info .qty {
+        color: #888;
+        font-size: 12px;
+    }
+
+    .cart-item .item-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .cart-item .item-price {
+        font-size: 14px;
+        font-weight: bold;
+        color: #c0a86a;
+        min-width: 60px;
+        text-align: left;
+    }
+
+    .cart-item .delete-btn {
+        background: #ff6b6b;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 14px;
+        cursor: pointer;
+        touch-action: manipulation;
+        min-width: 36px;
+        min-height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cart-item .delete-btn:active {
+        transform: scale(0.92);
+    }
+
+    /* ===== تصغير الملخص ===== */
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        font-size: 15px;
+        border-bottom: 1px solid #f5f0e8;
+    }
+
+    .summary-row:last-child {
+        border-bottom: none;
+    }
+
+    .summary-row.total {
+        font-size: 18px;
+        font-weight: 800;
+        color: #2c1810;
+        padding-top: 12px;
+        border-top: 2px solid #c0a86a;
+        border-bottom: none;
+    }
+
+    .summary-row.total strong {
+        color: #c0a86a;
+    }
+
+    /* ===== نموذج بيانات العميل ===== */
+    .customer-form {
+        display: none;
+        margin-top: 15px;
+        padding: 15px;
+        background: #f8f6f2;
+        border-radius: 12px;
+        border: 2px solid #c0a86a;
+    }
+
+    .customer-form.active {
+        display: block;
+    }
+
+    .customer-form label {
+        display: block;
+        font-size: 15px;
+        font-weight: 600;
+        color: #2c1810;
+        margin-bottom: 5px;
+        margin-top: 12px;
+    }
+
+    .customer-form label:first-of-type {
+        margin-top: 0;
+    }
+
+    .customer-form input {
+        font-size: 16px !important;
+        padding: 12px !important;
+        width: 100% !important;
+        border-radius: 10px;
+        border: 2px solid #ddd;
+        background: #fff;
+        text-align: right;
+    }
+
+    .customer-form input:focus {
+        border-color: #c0a86a;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(192, 168, 106, 0.15);
+    }
+
+    .form-error {
+        color: #d33;
+        font-size: 13px;
+        margin-top: 4px;
+        display: none;
+    }
+
+    .form-error.show {
+        display: block;
+    }
+
+    /* ===== زر واتساب ===== */
+    #whatsappButtonContainer {
+        margin-top: 15px;
+    }
+
+    #whatsappLink {
+        font-size: 16px !important;
+        padding: 12px 16px !important;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        border-radius: 10px !important;
+        text-decoration: none !important;
+    }
+
+    #whatsappButtonContainer p {
+        font-size: 12px;
+        text-align: center;
+        color: #888;
+        margin-top: 6px;
+    }
+
+    #whatsappButtonContainer .copy-btn {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+        border-radius: 10px;
+        border: none;
+        background: #075E54;
+        color: #fff;
+        cursor: pointer;
+        touch-action: manipulation;
+        margin-top: 8px;
+    }
+
+    #whatsappButtonContainer .copy-btn:active {
+        transform: scale(0.97);
+    }
+
+    /* ===== السلة الفارغة ===== */
+    .empty-cart {
+        padding: 30px 15px;
+        text-align: center;
+        background: #fff;
+        border-radius: 16px;
+        border: 2px dashed #e0d8cc;
+    }
+
+    .empty-cart p {
+        font-size: 17px;
+        color: #888;
+    }
+
+    .empty-cart small {
+        color: #bbb;
+        font-size: 13px;
+    }
+
+    /* ===== رسائل التأكيد ===== */
+    .confirmation-message {
+        display: none;
+        background: #e8f5e9;
+        color: #2e7d32;
+        padding: 12px;
+        border-radius: 10px;
+        margin-top: 15px;
+        border: 2px solid #4CAF50;
+        font-weight: 600;
+        font-size: 16px;
+    }
+
+    .confirmation-message.show {
+        display: block;
+    }
+
+    /* =============================================
+       تحسينات للشاشات المتوسطة (تابلت)
+    ============================================= */
+    @media (min-width: 768px) {
+        .cart-layout {
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .cart-items {
+            order: 1;
+            flex: 2;
+        }
+
+        .cart-summary {
+            order: 2;
+            flex: 1;
+            position: sticky;
+            top: 100px;
+        }
+
+        #mealSelect {
+            font-size: 18px !important;
+            padding: 14px 16px !important;
+        }
+
+        input[type="number"],
+        input[type="text"],
+        input[type="tel"] {
+            font-size: 18px !important;
+            padding: 14px !important;
+        }
+
+        .checkout-btn {
+            font-size: 18px !important;
+            padding: 14px 22px !important;
+        }
+
+        .cart-title {
+            font-size: 32px;
+        }
+    }
+
+    @media (min-width: 1024px) {
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+    }
+
+    .cart-page {
+        padding: 15px 0 30px;
+    }
+
+    .no-select {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="header">
+
+<div class="container navbar">
+
+
+<div class="logo">
+
+<img src="images/logo.jpeg" alt="شعار مطعم عثمان">
+
+<h2>Othman Orders</h2>
+
+</div>
+
+
+
+<nav>
+
+<ul class="nav-links">
+
+
+<li>
+<a href="index.html">
+الرئيسية
+</a>
+</li>
+
+
+<li>
+<a href="menu.html">
+المنيو
+</a>
+</li>
+
+
+<li>
+<a href="offers.html">
+العروض
+</a>
+</li>
+
+
+<li>
+<a href="cart.html" class="active">
+السلة 🛒
+</a>
+</li>
+
+
+<li>
+<a href="tracking.html">
+تتبع الطلب
+</a>
+</li>
+
+
+<li>
+<a href="contact.html">
+تواصل معنا
+</a>
+</li>
+
+
+</ul>
+
+</nav>
+
+
+
+<div class="nav-icons">
+
+<button class="cart-btn">
+
+<i class="fa-solid fa-cart-shopping"></i>
+
+<span id="cartCount">
+0
+</span>
+
+</button>
+
+</div>
+
+
+</div>
+
+</header>
+
+
+
+
+<section class="cart-page">
+
+
+<div class="container">
+
+
+<h1 class="cart-title">
+
+سلة المشتريات 🛒
+
+</h1>
+
+
+
+<div class="cart-layout">
+
+
+
+<div class="cart-items">
+
+
+
+<!-- اختيار الطلب -->
+
+<div class="cart-products">
+
+
+<h2>
+اختر الصنف
+</h2>
+
+
+
+<select id="mealSelect">
+
+<option value="">
+اختر الوجبة
+</option>
+
+</select>
+
+
+
+<h2>
+العدد
+</h2>
+
+
+<input 
+type="number"
+id="mealQuantity"
+value="1"
+min="1"
+inputmode="numeric">
+
+
+
+<button
+class="checkout-btn"
+type="button"
+onclick="addManualOrder()">
+
+<i class="fa-solid fa-plus-circle"></i> إضافة للطلب
+
+</button>
+
+
+
+</div>
+
+
+
+
+<!-- الطلبات -->
+
+<div id="cartItems">
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+<!-- ملخص الطلب -->
+
+<div class="cart-summary">
+
+
+<h2 style="font-size:18px; margin-bottom:12px; color:#2c1810;">
+📋 ملخص الطلب
+</h2>
+
+
+
+<div class="summary-row">
+
+<span>
+عدد الوجبات
+</span>
+
+
+<span id="totalQuantity">
+0
+</span>
+
+
+</div>
+
+
+
+
+<div class="summary-row">
+
+<span>
+المجموع
+</span>
+
+
+<span id="subtotal">
+0.00 د.أ
+</span>
+
+
+</div>
+
+
+
+
+
+<div class="summary-row total">
+
+
+<span>
+الإجمالي
+</span>
+
+
+<strong id="cartTotal">
+
+0.00 د.أ
+
+</strong>
+
+
+</div>
+
+
+
+
+<!-- ✅ نموذج بيانات العميل -->
+<div class="customer-form" id="customerForm">
+
+    <h3 style="font-size:17px; margin-bottom:10px; color:#2c1810;">
+        📝 أدخل بياناتك لتأكيد الطلب
+    </h3>
+
+    <label for="customerName">👤 الاسم الكامل</label>
+    <input type="text" id="customerName" placeholder="أدخل اسمك الكامل">
+    <div class="form-error" id="nameError">⚠️ الاسم مطلوب!</div>
+
+    <label for="customerPhone">📞 رقم الهاتف</label>
+    <input type="tel" id="customerPhone" placeholder="أدخل رقم هاتفك (مثال: 0777777777)">
+    <div class="form-error" id="phoneError">⚠️ رقم الهاتف مطلوب!</div>
+
+    <label for="customerLocation">📍 الموقع بالضبط</label>
+    <input type="text" id="customerLocation" placeholder="أدخل عنوانك أو المنطقة أو معلم قريب">
+    <div class="form-error" id="locationError">⚠️ الموقع مطلوب!</div>
+
+    <br>
+
+    <button class="checkout-btn" onclick="confirmOrder()" style="background:linear-gradient(135deg,#4CAF50,#388E3C);">
+        <i class="fa-solid fa-check-circle"></i> تأكيد الطلب
+    </button>
+
+    <div class="confirmation-message" id="confirmationMessage">
+        ✅ تم تجهيز طلبك! اضغط على زر واتساب بالأسفل لإرساله.
+    </div>
+
+</div>
+
+
+<!-- زر إتمام الطلب القديم (يتم إخفاؤه) -->
+<button
+class="checkout-btn"
+id="checkoutBtn"
+onclick="showCustomerForm()">
+
+<i class="fa-solid fa-check-circle"></i> إتمام الطلب
+
+</button>
+
+
+
+<!-- زر واتساب -->
+<div id="whatsappButtonContainer" style="margin-top:15px; display:none;">
+    <a id="whatsappLink" href="#" target="_blank" class="checkout-btn" style="display:inline-block; background:#25D366; color:white; padding:12px 18px; border-radius:10px; text-decoration:none; font-weight:600; font-size:16px;">
+        <i class="fa-brands fa-whatsapp"></i> تأكيد الطلب عبر واتساب
+    </a>
+    <p style="margin-top:6px; color:#555; font-size:12px;">
+        ⚠️ بعد الضغط، ستفتح رسالة جاهزة في واتساب ويب (أو التطبيق).  
+        اضغط على زر الإرسال لتأكيد الطلب.
+    </p>
+    <button onclick="copyMessage()" class="copy-btn">
+        📋 نسخ الرسالة (في حال لم يفتح واتساب)
+    </button>
+</div>
+
+
+</div>
+
+
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+<script>
+    // =====================================================
+    // 1. قائمة الأصناف الكاملة
+    // =====================================================
+    const mealsList = [
+        { id: 1, name: "منسف لحمة (1) قطعة", price: 5.00 },
+        { id: 2, name: "منسف لحمة (2) قطع", price: 9.00 },
+        { id: 3, name: "منسف لحمة (3) قطع", price: 14.00 },
+        { id: 4, name: "منسف لحمة (4) قطع", price: 17.00 },
+        { id: 5, name: "منسف لحمة (5) قطع", price: 22.00 },
+        { id: 6, name: "منسف لحمة (6) قطع", price: 25.00 },
+        { id: 7, name: "منسف لحمة (7) قطع", price: 28.00 },
+        { id: 8, name: "منسف لحمة (8) قطع", price: 31.00 },
+        { id: 9, name: "منسف لحمة (9) قطع", price: 35.00 },
+        { id: 10, name: "منسف لحمة (10) قطع", price: 38.00 },
+        { id: 11, name: "نصف كيلو شيش", price: 4.00 },
+        { id: 12, name: "نصف كيلو كباب", price: 7.50 },
+        { id: 13, name: "نصف كيلو شقف", price: 8.00 },
+        { id: 14, name: "كيلو مشكل", price: 13.50 },
+        { id: 15, name: "كيلو شيش", price: 8.00 },
+        { id: 16, name: "كيلو شقف", price: 15.50 },
+        { id: 17, name: "كيلو كباب", price: 14.50 },
+        { id: 18, name: "دجاجة تركية", price: 5.00 },
+        { id: 19, name: "نصف دجاجة تركية", price: 3.00 },
+        { id: 20, name: "سيخ ليه بلدي", price: 2.00 },
+        { id: 21, name: "ساندويش شقف", price: 1.60 },
+        { id: 22, name: "ساندويش كباب", price: 1.25 },
+        { id: 23, name: "ساندويش شيش", price: 1.00 },
+        { id: 24, name: "عرايس", price: 0.50 },
+        { id: 25, name: "رغيف محمره", price: 0.35 },
+        { id: 26, name: "ساندويش شاورما صغير", price: 0.60 },
+        { id: 27, name: "ساندويش شاورما كبير", price: 1.10 },
+        { id: 28, name: "وجبة شاورما عادي", price: 2.00 },
+        { id: 29, name: "وجبة شاورما سوبر", price: 2.50 },
+        { id: 30, name: "وجبة شاورما دبل", price: 3.00 },
+        { id: 31, name: "وجبة شاورما تريبل", price: 4.00 },
+        { id: 32, name: "وجبة شاورما حليبي", price: 4.00 },
+        { id: 33, name: "وجبة شاورما إيطالي", price: 4.00 },
+        { id: 34, name: "وجبة شاورما توفير", price: 7.00 },
+        { id: 35, name: "وجبة شاورما عائلية", price: 11.00 },
+        { id: 36, name: "وجبة شاورما العملاق", price: 16.00 },
+        { id: 37, name: "وجبة بطاطا صغير", price: 0.50 },
+        { id: 38, name: "علبة بطاطا كبير", price: 1.00 },
+        { id: 39, name: "علبة مايونيز", price: 0.50 },
+        { id: 40, name: "علبة مخلل", price: 0.50 },
+        { id: 41, name: "كريسبي 5 قطع", price: 3.75 },
+        { id: 42, name: "كريسبي 10 قطع", price: 7.50 },
+        { id: 43, name: "كريسبي 20 قطعة", price: 15.00 },
+        { id: 44, name: "وجبة بروستد 4 قطع", price: 3.50 },
+        { id: 45, name: "وجبة بروستد 8 قطع", price: 6.50 },
+        { id: 46, name: "وجبة بروستد 12 قطعة", price: 9.50 },
+        { id: 47, name: "وجبة بروستد 16 قطعة", price: 12.50 },
+        { id: 48, name: "وجبة بروستد 24 قطعة", price: 18.50 },
+        { id: 49, name: "وجبة مكس 1 شاورما + 1 زنجر", price: 3.50 },
+        { id: 50, name: "وجبة مكس دبل 2 شاورما + 1 زنجر", price: 4.50 },
+        { id: 51, name: "وجبة مكس تربل 1 شاورما + 2 زنجر", price: 4.75 },
+        { id: 52, name: "وجبة مكس عائلي", price: 12.75 },
+        { id: 53, name: "وجبة مكس عملاق", price: 18.75 },
+        { id: 54, name: "وجبة ريزو (رز + زنجر)", price: 2.25 },
+        { id: 55, name: "وجبة بطاطا كريزي", price: 2.25 },
+        { id: 56, name: "سدر أرز (نصف دجاجة)", price: 5.00 },
+        { id: 57, name: "سدر أرز (دجاجة)", price: 7.50 },
+        { id: 58, name: "سدر أرز (دجاجة ونصف)", price: 11.00 },
+        { id: 59, name: "سدر أرز (دجاجتين)", price: 14.00 },
+        { id: 60, name: "سدر أرز (دجاجتين ونص)", price: 17.00 },
+        { id: 61, name: "سدر أرز (3 دجاجات)", price: 20.00 },
+        { id: 62, name: "وجبة أرز على نصف دجاجة", price: 3.50 },
+        { id: 63, name: "نص دجاجة شواية", price: 3.00 },
+        { id: 64, name: "دجاجة شواية كاملة", price: 5.00 }
+    ];
+
+    // =====================================================
+    // 2. تعبئة القائمة المنسدلة
+    // =====================================================
+    function populateMealSelect() {
+        const select = document.getElementById('mealSelect');
+        if (!select) return;
+        select.innerHTML = '<option value="">-- اختر الوجبة --</option>';
+        mealsList.forEach(meal => {
+            const option = document.createElement('option');
+            option.value = meal.id;
+            option.textContent = `${meal.name} - (${meal.price.toFixed(2)} د.أ)`;
+            select.appendChild(option);
+        });
+    }
+
+    // =====================================================
+    // 3. منطق السلة
+    // =====================================================
+    let cart = [];
+
+    function findMealById(id) {
+        return mealsList.find(meal => meal.id === id);
+    }
+
+    function addManualOrder() {
+        const select = document.getElementById('mealSelect');
+        const quantityInput = document.getElementById('mealQuantity');
+        const mealId = parseInt(select.value);
+        const quantity = parseInt(quantityInput.value);
+        if (!mealId) { alert('اختر وجبة أولاً!'); return; }
+        if (isNaN(quantity) || quantity < 1) { alert('أدخل عدد صحيح!'); return; }
+        const meal = findMealById(mealId);
+        if (!meal) { alert('وجبة غير موجودة!'); return; }
+        const existing = cart.find(item => item.id === mealId);
+        if (existing) existing.quantity += quantity;
+        else cart.push({ id: meal.id, name: meal.name, price: meal.price, quantity: quantity });
+        renderCart();
+        updateSummary();
+        quantityInput.value = 1;
+        select.value = "";
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        renderCart();
+        updateSummary();
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cartItems');
+        if (!container) return;
+        if (cart.length === 0) {
+            container.innerHTML = `
+                <div class="empty-cart">
+                    <p>🛒 السلة فارغة</p>
+                    <small>أضف بعض الوجبات اللذيذة!</small>
+                </div>
+            `;
+            return;
+        }
+        let html = '<div>';
+        cart.forEach((item, index) => {
+            html += `
+                <div class="cart-item">
+                    <div class="item-info">
+                        <strong>${item.name}</strong>
+                        <span class="qty">x ${item.quantity}</span>
+                    </div>
+                    <div class="item-actions">
+                        <span class="item-price">${(item.price * item.quantity).toFixed(2)} د.أ</span>
+                        <button class="delete-btn" onclick="removeItem(${index})">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    function updateSummary() {
+        let totalItems = 0, totalPrice = 0;
+        cart.forEach(item => { totalItems += item.quantity; totalPrice += item.price * item.quantity; });
+        document.getElementById('totalQuantity').textContent = totalItems;
+        document.getElementById('subtotal').textContent = totalPrice.toFixed(2) + ' د.أ';
+        document.getElementById('cartTotal').textContent = totalPrice.toFixed(2) + ' د.أ';
+        document.getElementById('cartCount').textContent = totalItems;
+    }
+
+    // =====================================================
+    // 4. عرض نموذج بيانات العميل (بدلاً من النوافذ المنبثقة)
+    // =====================================================
+    function showCustomerForm() {
+        if (cart.length === 0) {
+            alert('السلة فارغة!');
+            return;
+        }
+
+        // إخفاء زر إتمام الطلب وإظهار النموذج
+        document.getElementById('checkoutBtn').style.display = 'none';
+        document.getElementById('customerForm').classList.add('active');
+    }
+
+    // =====================================================
+    // 5. تأكيد الطلب من النموذج
+    // =====================================================
+    function confirmOrder() {
+        // جلب البيانات من النموذج
+        const customerName = document.getElementById('customerName').value.trim();
+        const phoneNumber = document.getElementById('customerPhone').value.trim();
+        const userLocation = document.getElementById('customerLocation').value.trim();
+
+        // التحقق من صحة البيانات
+        let isValid = true;
+
+        if (!customerName) {
+            document.getElementById('nameError').classList.add('show');
+            isValid = false;
+        } else {
+            document.getElementById('nameError').classList.remove('show');
+        }
+
+        if (!phoneNumber || !/^[0-9]+$/.test(phoneNumber)) {
+            document.getElementById('phoneError').classList.add('show');
+            isValid = false;
+        } else {
+            document.getElementById('phoneError').classList.remove('show');
+        }
+
+        if (!userLocation) {
+            document.getElementById('locationError').classList.add('show');
+            isValid = false;
+        } else {
+            document.getElementById('locationError').classList.remove('show');
+        }
+
+        if (!isValid) {
+            // تمرير الصفحة إلى النموذج
+            document.getElementById('customerForm').scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+
+        // حساب تفاصيل الطلب
+        let total = 0;
+        let itemsList = '';
+        cart.forEach(item => {
+            total += item.price * item.quantity;
+            itemsList += `- ${item.name} × ${item.quantity} = ${(item.price * item.quantity).toFixed(2)} د.أ\n`;
+        });
+
+        // بناء الرسالة النهائية
+        const finalMessage = `🛍️ **طلب جديد من مطعم عثمان** 🛍️
+
+👤 **الاسم:** ${customerName}
+📞 **رقم الهاتف:** ${phoneNumber}
+📍 **العنوان:** ${userLocation}
+
+📋 **الطلبات:**
+${itemsList}
+------------------
+💰 **الإجمالي:** ${total.toFixed(2)} د.أ
+
+📞 رقم المطعم للاتصال: 0785569335
+🌐 فيسبوك: https://www.facebook.com/share/19EjFMngvW/`;
+
+        // تخزين الرسالة
+        window.currentMessage = finalMessage;
+
+        // إخفاء النموذج وإظهار زر واتساب
+        document.getElementById('customerForm').classList.remove('active');
+        document.getElementById('whatsappButtonContainer').style.display = 'block';
+
+        // تحديث رابط واتساب
+        const encodedMessage = encodeURIComponent(finalMessage);
+        const whatsappUrl = `https://wa.me/962782176452?text=${encodedMessage}`;
+        document.getElementById('whatsappLink').href = whatsappUrl;
+
+        // عرض رسالة التأكيد
+        document.getElementById('confirmationMessage').classList.add('show');
+
+        // تمرير الصفحة إلى زر واتساب
+        setTimeout(() => {
+            document.getElementById('whatsappButtonContainer').scrollIntoView({ behavior: 'smooth' });
+        }, 300);
+
+        // فتح الخريطة في رابط جديد
+        window.open('https://www.google.com/maps', '_blank');
+    }
+
+    // =====================================================
+    // 6. دالة نسخ الرسالة
+    // =====================================================
+    function copyMessage() {
+        if (window.currentMessage) {
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(window.currentMessage).then(() => {
+                    alert('✅ تم نسخ الرسالة! ألصقها في واتساب وأرسلها للرقم 0782176452');
+                }).catch(() => {
+                    alert('❌ تعذر النسخ. إليك الرسالة:\n\n' + window.currentMessage);
+                });
+            } else {
+                alert('📋 انسخ هذه الرسالة وأرسلها:\n\n' + window.currentMessage);
+            }
+        } else {
+            alert('❌ لا توجد رسالة!');
+        }
+    }
+
+    // =====================================================
+    // 7. تشغيل كل شي عند تحميل الصفحة
+    // =====================================================
+    document.addEventListener('DOMContentLoaded', function() {
+        populateMealSelect();
+        renderCart();
+        updateSummary();
+    });
+</script>
+
+
+</body>
+
+</html>

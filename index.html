@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Othman Orders</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/categories.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/meals.css">
+    <link rel="stylesheet" href="css/offers.css">
+    <link rel="stylesheet" href="css/modal.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+
+    <style>
+        /* تحسين مظهر روابط التصنيفات */
+        .category-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .category-card h3 {
+            text-align: center;
+            margin-top: 10px;
+            color: #333;
+        }
+
+        /* ✅ تغيير لون النص في الهيرو إلى الأسود */
+        .hero-text p {
+            color: #000 !important;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+<!-- =========================
+     الهيدر (معدل مع رابط تتبع الطلب)
+========================= -->
+
+<header class="header">
+
+    <div class="container navbar">
+
+        <!-- الشعار -->
+
+        <div class="logo">
+
+            <img
+                src="images/logo.jpeg"
+                alt="شعار مطعم عثمان"
+            >
+
+            <h2>
+                Othman Orders
+            </h2>
+
+        </div>
+
+
+        <!-- القائمة (✅ تم إضافة رابط تتبع الطلب) -->
+
+        <nav>
+
+            <ul class="nav-links">
+
+                <li>
+                    <a
+                        href="index.html"
+                        class="active"
+                    >
+                        الرئيسية
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="menu.html">
+                        المنيو
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="offers.html">
+                        العروض
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="cart.html">
+                        السلة 🛒
+                    </a>
+                </li>
+
+
+                <!-- ✅ رابط جديد لتتبع الطلب -->
+                <li>
+                    <a href="tracking.html">
+                        تتبع الطلب
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="contact.html">
+                        تواصل معنا
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+
+        <!-- السلة -->
+
+        <div class="nav-icons">
+
+            <button
+                class="cart-btn"
+                type="button"
+                onclick="window.location.href='cart.html'"
+            >
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span>
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     Hero
+========================= -->
+
+<section class="hero">
+
+    <div class="container hero-content">
+
+
+        <!-- النص -->
+
+        <div class="hero-text">
+
+            <span class="badge">
+                🔥 أفضل عروض اليوم
+            </span>
+
+
+            <h1>
+                اطلب أشهى الوجبات من مطعم عثمان
+            </h1>
+
+
+            <!-- ✅ النص أصبح باللون الأسود -->
+            <p>
+                شاورما • بروستد • برجر • مشاوي • أرز
+                <br>
+                توصيل سريع إلى باب منزلك.
+            </p>
+
+
+            <!-- أزرار الـ Hero -->
+
+            <div class="hero-buttons">
+
+                <!-- ✅ اطلب الآن → يذهب إلى السلة -->
+                <a
+                    href="cart.html"
+                    class="order-btn"
+                >
+                    اطلب الآن
+                </a>
+
+
+                <!-- تصفح المنيو → المنيو -->
+
+                <a
+                    href="menu.html"
+                    class="menu-btn"
+                >
+                    تصفح المنيو
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- صورة الهيرو -->
+
+        <div class="hero-image">
+
+            <img
+                src="images/شاورما.jpeg"
+                alt="شاورما مطعم عثمان"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     الأكثر طلبًا
+========================= -->
+
+<section class="meals">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            الأكثر طلبًا
+        </h2>
+
+
+        <div
+            class="meals-grid"
+            id="mealsContainer"
+        >
+            <!-- JavaScript سيضع الوجبات هنا -->
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     التصنيفات (معدلة بروابط تذهب إلى المنيو مع تصفية)
+========================= -->
+
+<section class="categories">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            تصفح حسب التصنيف
+        </h2>
+
+
+        <div class="categories-grid">
+
+            <!-- ✅ كل بطاقة أصبحت رابطاً يذهب إلى menu.html مع تحديد التصنيف -->
+            <a href="menu.html?category=شاورما" class="category-card">
+                <img src="images/شاورما.jpeg" alt="شاورما">
+                <h3>شاورما</h3>
+            </a>
+
+            <a href="menu.html?category=بروستد" class="category-card">
+                <img src="images/بروستد.jpeg" alt="بروستد">
+                <h3>بروستد</h3>
+            </a>
+
+            <a href="menu.html?category=كرسبي" class="category-card">
+                <img src="images/كرسبي.jpeg" alt="كرسبي">
+                <h3>كرسبي</h3>
+            </a>
+
+            <a href="menu.html?category=برغر" class="category-card">
+                <img src="images/برغر 1.jpeg" alt="برغر">
+                <h3>برغر</h3>
+            </a>
+
+            <a href="menu.html?category=زنجر" class="category-card">
+                <img src="images/زنجر.jpeg" alt="زنجر">
+                <h3>زنجر</h3>
+            </a>
+
+            <a href="menu.html?category=مشاوي" class="category-card">
+                <img src="images/مشاوي.jpeg" alt="مشاوي">
+                <h3>مشاوي</h3>
+            </a>
+
+            <a href="menu.html?category=الأرز" class="category-card">
+                <img src="images/منسف.jpeg" alt="الأرز">
+                <h3>الأرز</h3>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     العروض
+========================= -->
+
+<section class="offers">
+
+    <div class="container">
+
+        <div class="offer-box">
+
+            <div class="offer-text">
+
+                <!-- ✅ اطلب الآن → يذهب إلى السلة -->
+                <button
+                    type="button"
+                    onclick="window.location.href='cart.html'"
+                >
+                    اطلب الآن
+                </button>
+
+            </div>
+
+
+            <div class="offer-image">
+                <!-- صورة العرض إن وجدت -->
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     نافذة الوجبة
+========================= -->
+
+<div
+    class="meal-modal"
+    id="mealModal"
+>
+
+    <div class="modal-content">
+
+        <button
+            class="close-modal"
+            id="closeModal"
+            type="button"
+        >
+            ✖
+        </button>
+
+
+        <div class="modal-image">
+
+            <img
+                id="modalImage"
+                src=""
+                alt=""
+            >
+
+        </div>
+
+
+        <div class="modal-info">
+
+            <h2 id="modalTitle"></h2>
+
+            <p id="modalDescription"></p>
+
+            <h3 id="modalPrice"></h3>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     JavaScript
+========================= -->
+
+<script src="./js/meals.js"></script>
+
+<script src="./js/cart.js"></script>
+
+<script src="./js/script.js"></script>
+
+
+</body>
+</html>
